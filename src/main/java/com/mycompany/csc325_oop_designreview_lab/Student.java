@@ -8,12 +8,87 @@ package com.mycompany.csc325_oop_designreview_lab;
  *
  * @author MoaathAlrajab
  */
-public class Student {
-	// ToDo 1: Make this class a child of Human
 
-	// ToDo 2: Fix the resulting errors
+/**
+ * Student is a child of Human as indicated by the Student extends Human line
+ * This class adds student specific parameters such as credits and GPA
+ * Implements the abstract address method from the Human class
+ */
+public class Student extends Human {
+    private String address;
+    private int credits;
+    private double GPA;
 
-	// ToDo 3: Add a field for GPA and create a setter and a getter
-	
-	// ToDo 4: Add comments to your code
+    /**
+     * Constructor for the Student class
+     *
+     * @param name: Student Name
+     * @param address: Student address
+     * @param age: Student Age
+     * @param credits: Amount of Credits a Student has
+     * @param GPA: Students GPA:
+     */
+    public Student(String name, String address, short age, int credits, double GPA) {
+        super(name, age);
+        this.address = address;
+        this.credits = credits;
+        this.GPA = GPA;
+    }
+
+    /**
+     * Gets and returns the student's address
+     */
+    @Override
+    public String getAddress() {
+        return address;
+    }
+    /**
+     * Sets the student's address.
+     */
+    @Override
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    /**
+     * Sets student's credits
+     */
+    public void setCredits ( int credits){
+        this.credits = credits;
+    }
+
+    /**
+     * Gets and returns student's credits
+     */
+    public int getCredits () {
+        return credits;
+    }
+
+    /**
+     * Sets the student's GPA
+     */
+    public void setGPA ( double GPA){
+        this.GPA = GPA;
+    }
+
+    /**
+     * Gets the student's GPA
+     */
+    public double getGPA () {
+        return GPA;
+    }
+
+    /**
+     * Returns student information as a string
+     */
+    @Override
+    public String toString() {
+        return "Name: " + getName() +
+                ", Address: " + getAddress() +
+                ", Age: " + getAge() +
+                ", Credits: " + getCredits() +
+                ", GPA: " + getGPA();
+    }
 }
+
+

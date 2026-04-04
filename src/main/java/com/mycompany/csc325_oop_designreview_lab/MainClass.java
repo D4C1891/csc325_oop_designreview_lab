@@ -1,9 +1,8 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
-
 package com.mycompany.csc325_oop_designreview_lab;
-
+import java.util.*;
 /**
  *
  * @author MoaathAlrajab
@@ -11,32 +10,40 @@ package com.mycompany.csc325_oop_designreview_lab;
 public class MainClass {
 
  public static void main(String[] args) {
-		// ToDo 5: Fix the error
 
-		// ToDo 6: Fix the constructor of the Student class
+	 	// Scanner to store user input
+		Scanner sc = new Scanner(System.in);
 
-                // Todo 7: Create two classes for Freshman and Senior 
+		// Creates a new Senior Student with the parameters defined
+	 	Student std1 = new Senior("James","123 Java Street", (short) 21, 90, 3.0);
 
-                // ToDo 8: The senior class should have a minimum of 85 credits  
+	 	// Creates a new Freshman Student with the parameters defined
+		Freshman std2 = new Freshman("Jeff","1 Broadhollow Road", (short)18, 30, 3.5);
 
-		// ToDo 9: Add a toString method for the Student class
-		// ToDo 10: Add a toString method for the Freshman class
+	 	// Creates a new Senior Student with the parameters defined
+	 	Senior std3 = new Senior("John", "5 SOLID Street",(short)22, 105, 3.9 );
 
-		Student std1= new Student("James", 20);
-                // ToDo 11: Add a toString method for the Senior class
+	  /**
+	  * First creates an array of students,
+	  * then allows the user to set the students GPA
+	  * sequentially based on their input.
+	  */
+	 Student[] students = {std1, std2, std3};
 
-		Freshman std1= new Student("James", 20, 12); // name, age, credits
+	 for (Student s : students) {
+		 System.out.print("Enter GPA for " + s.getName() + ": ");
+		 double gpa = sc.nextDouble();
+		 s.setGPA(gpa);
+	 }
 
-                Senior std2 = new Student("John", 30, 90);
+	 for (Student s : students) {
+		 System.out.println(s.getName() + "'s GPA is: " + s.getGPA());
+	 }
 
-		// ToDo 12: Set the gpa of the student using the scanner and user
-		// 			input and then print the output.
-
-		System.out.println(std1);
-
-                System.out.println(std2);
-
-		// ToDo 13: add comments and explain your code
+     // Prints out each student's information
+	 System.out.println(std1.toString());
+	 System.out.println(std2.toString());
+	 System.out.println(std3.toString());
 
 	}
 
