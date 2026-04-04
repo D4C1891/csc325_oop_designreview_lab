@@ -26,7 +26,8 @@ public class MainClass {
 	  /**
 	  * First creates an array of students,
 	  * then allows the user to set the students GPA
-	  * sequentially based on their input.
+	  * based on their input, via an enhanced for loop
+	   * * incrementing through the students array sequentially.
 	  */
 	 Student[] students = {std1, std2, std3};
 
